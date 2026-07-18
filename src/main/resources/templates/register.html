@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Đăng ký thành viên - VibeStream</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-zinc-950 text-white min-h-screen flex items-center justify-center p-6">
+<div class="bg-zinc-900 p-8 rounded-xl w-full max-w-md shadow-2xl border border-zinc-800">
+    <div class="text-center mb-8">
+        <span class="text-emerald-500 font-bold text-3xl">Đăng Ký VibeStream</span>
+        <p class="text-zinc-400 mt-2 text-sm">Tham gia cộng đồng âm nhạc cá nhân của riêng bạn</p>
+    </div>
+
+    <div th:if="${error}" class="bg-red-500/20 border border-red-500 text-red-200 p-3 rounded mb-4 text-sm" th:text="${error}"></div>
+
+    <form th:action="@{/register}" th:object="${user}" method="post" class="space-y-4">
+        <div>
+            <label class="block text-sm text-zinc-400 mb-1">Tài khoản mong muốn:</label>
+            <input type="text" th:field="*{username}" required
+                   class="w-full bg-zinc-800 border border-zinc-700 rounded px-4 py-2 focus:outline-none focus:border-emerald-500">
+        </div>
+        <div>
+            <label class="block text-sm text-zinc-400 mb-1">Mật khẩu:</label>
+            <input type="password" th:field="*{password}" required
+                   class="w-full bg-zinc-800 border border-zinc-700 rounded px-4 py-2 focus:outline-none focus:border-emerald-500">
+        </div>
+        <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-400 text-black font-bold py-2 rounded transition mt-4">
+            Tạo Tài Khoản
+        </button>
+    </form>
+
+    <div class="text-center mt-6 text-sm text-zinc-400">
+        Đã có tài khoản? <a href="/login" class="text-emerald-400 hover:underline">Đăng nhập</a>
+    </div>
+</div>
+</body>
+</html>
